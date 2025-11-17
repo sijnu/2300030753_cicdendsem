@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  backend:
+    container_name: carrental-backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8080"   # HOST 8000 → CONTAINER 8080
+    volumes:
+      - uploads:/app/uploads
+      - m2-cache:/root/.m2
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+
+volumes:
+  uploads:
+  m2-cache:
